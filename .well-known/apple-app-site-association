@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["95G4KAP953.com.utegaard.chessmountain"],
+        "components": [
+          { "/": "/everest/play", "?": { "game": "?*" }, "comment": "Everest Chess 3D: a texted friend game (GameInviteLink)" },
+          { "/": "/everest/play/", "?": { "game": "?*" }, "comment": "Same page with a trailing slash" }
+        ]
+      }
+    ]
+  }
+}
