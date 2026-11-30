@@ -60,6 +60,20 @@
   // so it plays; James Furniture Rebellion stays on its poster. Low Power
   // Mode refuses play() until a gesture, and the poster stays until a tap.
   var previews = Array.prototype.slice.call(document.querySelectorAll("video.game-preview"));
+  // Reduced motion: the Everest Chess 3D clip shows its poster only. Drop
+  // autoplay, reload to bring the poster back if it already started, and
+  // leave it out of the auto-play paths below. A tap on it still plays it.
+  if (reduce) {
+    previews.forEach(function (video) {
+      if (!video.closest(".game--everest")) return;
+      video.autoplay = false;
+      video.removeAttribute("autoplay");
+      video.pause();
+      video.load();
+      video.setAttribute("data-reduced-motion", "poster");
+    });
+  }
+  var autoPreviews = previews.filter(function (video) { return !video.hasAttribute("data-reduced-motion"); });
   var playPreview = function (video) {
     if (!video) return;
     video.muted = true;
@@ -85,9 +99,9 @@
           if (entry.isIntersecting) playPreview(entry.target);
         });
       }, { threshold: 0.25 });
-      previews.forEach(function (video) { videoIo.observe(video); });
+      autoPreviews.forEach(function (video) { videoIo.observe(video); });
     } else {
-      previews.forEach(playPreview);
+      autoPreviews.forEach(playPreview);
     }
     previews.forEach(function (video) {
       var onTap = function () { playPreview(video); };
@@ -98,7 +112,7 @@
     var onFirstGesture = function () {
       if (unlocked) return;
       unlocked = true;
-      previews.forEach(function (video) { if (previewInView(video)) playPreview(video); });
+      autoPreviews.forEach(function (video) { if (previewInView(video)) playPreview(video); });
       window.removeEventListener("pointerup", onFirstGesture, true);
       window.removeEventListener("touchend", onFirstGesture, true);
     };
