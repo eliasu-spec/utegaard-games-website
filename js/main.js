@@ -76,8 +76,11 @@
   var autoPreviews = previews.filter(function (video) { return !video.hasAttribute("data-reduced-motion"); });
   var playPreview = function (video) {
     if (!video) return;
-    video.muted = true;
-    video.defaultMuted = true;
+    // Keep a visitor's own unmute (Everest's sound button) when this runs again.
+    if (video.getAttribute("data-sound") !== "on") {
+      video.muted = true;
+      video.defaultMuted = true;
+    }
     video.playsInline = true;
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
@@ -119,6 +122,35 @@
     window.addEventListener("pointerup", onFirstGesture, true);
     window.addEventListener("touchend", onFirstGesture, true);
   }
+
+  // Everest clip sound button: off by default (muted autoplay). Turning it
+  // on unmutes and restarts the clip so Everest's greeting is heard; the
+  // English captions track is on by default either way.
+  document.querySelectorAll(".preview-sound").forEach(function (btn) {
+    var video = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!video) return;
+    var sync = function () {
+      var on = !video.muted;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("title", on ? "Sound off" : "Sound on");
+      btn.classList.toggle("is-on", on);
+    };
+    btn.addEventListener("click", function () {
+      if (video.muted) {
+        video.setAttribute("data-sound", "on");
+        video.muted = false;
+        try { video.currentTime = 0; } catch (e) {}
+        var pending = video.play();
+        if (pending && typeof pending.catch === "function") pending.catch(function () {});
+      } else {
+        video.removeAttribute("data-sound");
+        video.muted = true;
+      }
+      sync();
+    });
+    video.addEventListener("volumechange", sync);
+    sync();
+  });
 
   // Screenshot gallery arrows
   var gallery = document.querySelector(".gallery");

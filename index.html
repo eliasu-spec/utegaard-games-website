@@ -77,14 +77,21 @@
             <source srcset="assets/images/screens/iphone-01-tip-3d-board.webp" type="image/webp">
             <img src="assets/images/screens/iphone-01-tip-3d-board.jpg" width="720" height="1564" alt="Everest Chess 3D: a 3D chess board with a coaching tip from Everest" loading="lazy">
           </picture>
-          <video class="game-preview" autoplay muted loop playsinline preload="metadata" poster="assets/animations/everest-1.2-promo-v5-poster.jpg" width="332" height="720" aria-label="Everest Chess 3D gameplay preview">
-            <source src="assets/animations/everest-1.2-promo-v5.webm" type="video/webm; codecs=vp9,opus">
-            <source src="assets/animations/everest-1.2-promo-v5.mp4" type="video/mp4">
-            <picture>
-              <source srcset="assets/images/screens/iphone-02-home.webp" type="image/webp">
-              <img src="assets/images/screens/iphone-02-home.jpg" width="720" height="1564" alt="Home screen with Everest the red panda and Play, Learn, and Games with friends buttons" loading="lazy">
-            </picture>
-          </video>
+          <div class="preview-frame">
+            <video class="game-preview" id="everestPreview" autoplay muted loop playsinline preload="metadata" poster="assets/animations/everest-1.2-promo-v5-poster.jpg" width="332" height="720" aria-label="Everest Chess 3D gameplay preview">
+              <source src="assets/animations/everest-1.2-promo-v5.webm" type="video/webm; codecs=vp9,opus">
+              <source src="assets/animations/everest-1.2-promo-v5.mp4" type="video/mp4">
+              <track kind="captions" src="assets/animations/everest-1.2-promo-v5.en.vtt" srclang="en" label="English" default>
+              <picture>
+                <source srcset="assets/images/screens/iphone-02-home.webp" type="image/webp">
+                <img src="assets/images/screens/iphone-02-home.jpg" width="720" height="1564" alt="Home screen with Everest the red panda and Play, Learn, and Games with friends buttons" loading="lazy">
+              </picture>
+            </video>
+            <button type="button" class="preview-sound" aria-controls="everestPreview" aria-pressed="false" aria-label="Sound" title="Sound on">
+              <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9h3.6L12 5v14l-4.4-4H4z"/><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 9h3.6L12 5v14l-4.4-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+          </div>
           <picture class="game-shot">
             <source srcset="assets/images/screens/iphone-06-wood-board.webp" type="image/webp">
             <img src="assets/images/screens/iphone-06-wood-board.jpg" width="720" height="1564" alt="Everest Chess 3D: the wooden board theme" loading="lazy">
